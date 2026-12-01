@@ -3,11 +3,9 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![License](https://img.shields.io/badge/License-BSD%203--Clause-blue.svg)](https://opensource.org/licenses/BSD-3-Clause)
 
----
-
 ## Historial de versions
 
-### 3.2.1-dev
+### 3.2.2
 - **Migració exclusiva a Swift Package Manager (SPM)**: S'ha eliminat completament el suport i dependència de CocoaPods a iOS. La distribució del mòdul natiu `OSAMCommon` i la gestió de dependències a iOS es realitza exclusivament mitjançant Swift Package Manager.
 
 ### 3.2.0
@@ -35,8 +33,6 @@
 - **Refactorització de respostes**: S'ha simplificat `RatingControlResponse` (reduint els estats a `ACCEPTED`, `DISMISSED`, `ERROR`).
 - **Nadiu**: Canvi a implementacions HTTP nadiues (Ktor) en lloc de CIO per a una millor estabilitat en totes les plataformes.
 
----
-
 # modul_comu_osam
 
 [![Jitpack version](https://jitpack.io/v/AjuntamentdeBarcelona/modul_comu_osam.svg)](https://jitpack.io/#AjuntamentdeBarcelona/modul_comu_osam)
@@ -50,7 +46,7 @@
 - Afegeix aquesta dependència en el teu projecte:
 
 ```groovy
-implementation 'com.github.AjuntamentdeBarcelona.modul_comu_osam:common-android:3.2.0'
+implementation 'com.github.AjuntamentdeBarcelona.modul_comu_osam:common-android:3.2.2'
 ```
 
 - Afegir aquest codi al teu **build.gradle**
@@ -74,7 +70,7 @@ La llibreria es distribueix a través de **Swift Package Manager (SPM)**. Pots i
    ```text
    https://github.com/AjuntamentdeBarcelona/modul_comu_osam.git
    ```
-4. A **Dependency Rule**, selecciona **Up to Next Major Version** o **Exact Version** amb la versió desitjada (ex. `3.2.1-dev`).
+4. A **Dependency Rule**, selecciona **Up to Next Major Version** o **Exact Version** amb la versió desitjada (ex. `3.2.2`).
 5. Afegeix la llibreria **OSAMCommon** al teu target d'aplicació.
 
 #### Opció 2: Mitjançant `Package.swift` (Per a paquets o projectes basats en SPM)
@@ -82,7 +78,7 @@ Afegeix la dependència al teu manifest `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/AjuntamentdeBarcelona/modul_comu_osam.git", from: "3.2.1-dev")
+    .package(url: "https://github.com/AjuntamentdeBarcelona/modul_comu_osam.git", from: "3.2.2")
 ],
 targets: [
     .target(
