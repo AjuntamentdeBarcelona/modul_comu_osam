@@ -5,6 +5,9 @@
 
 ## Historial de versions
 
+### 3.2.2
+- **Migració exclusiva a Swift Package Manager (SPM)**: S'ha eliminat completament el suport i dependència de CocoaPods a iOS. La distribució del mòdul natiu `OSAMCommon` i la gestió de dependències a iOS es realitza exclusivament mitjançant Swift Package Manager.
+
 ### 3.2.0
 - **Control de versions avançat**: S'han afegit camps per filtrar per versió del sistema operatiu (`osVersion`) i per model de dispositiu (`models`).
 - **Noves funcionalitats**: S'ha afegit el mètode `isOnline` per comprovar la connectivitat amb el backend de manera asíncrona.
@@ -15,9 +18,6 @@
 
 ### 3.1.0
 - **FCM Token**: S'ha afegit el suport per obtenir el token de Firebase Cloud Messaging (FCM) mitjançant el mètode `getFCMToken`.
-- **FirstTimeOrUpdate**: Aquest mètode s'encarrega de subscriure's automàticament al tòpic de la versió en l'idioma de l'aplicació si és la primera vegada que s'obre, o d'actualitzar-lo si la versió ha canviat.
-- **Subscribe and unsubscribe from topic**: 2 mètodes que ajuden amb les subscripcions i cancel·lacions de subscripcions a topics d'idioma i versió.
-- **Millores d'UI i accessibilitat al popup de control de versions**: S'ha millorat l'accessibilitat al popup del control de versions, incrementat el contrast dels seus elements i assegurat diferents tipus de navegació accessible.
 
 ### 3.0.0
 - **Gestió de Topics**: S'han implementat els mètodes `firstTimeOrUpdateEvent`, `subscribeToCustomTopic` i `unsubscribeToCustomTopic` per a una gestió completa de les notificacions push.
@@ -27,7 +27,6 @@
 ### 2.3.0-dev
 - **Millores de robustesa**: S'ha afegit la funció `Language.parse` per gestionar millor els idiomes per defecte i evitar excepcions.
 - **Mode No Mostrar Més**: S'ha afegit la funcionalitat per permetre a l'usuari no tornar a veure el diàleg de control de versions (`checkBoxDontShowAgain`).
-- **Temps d'acceptar en control de versions**: Quan al popup del control de versions es prem a acceptar en info o lazy mode el popup no tornarà a aparèixer en una quantitat de temps que sigui definida.
 
 ### 2.1.x / 2.2.x
 - **Informació del sistema**: Introducció dels mètodes `deviceInformation` i `appInformation` per obtenir dades del dispositiu i de l'aplicació.
@@ -47,7 +46,7 @@
 - Afegeix aquesta dependència en el teu projecte:
 
 ```groovy
-implementation 'com.github.AjuntamentdeBarcelona.modul_comu_osam:common-android:3.2.0'
+implementation 'com.github.AjuntamentdeBarcelona.modul_comu_osam:common-android:3.2.2'
 ```
 
 - Afegir aquest codi al teu **build.gradle**
@@ -62,14 +61,34 @@ allprojects {
 
 ### iOS
 
-- Per utilitzar el mòdul de control de versions, cal afegir l'arxiu Podfile la ubicació del
-  repositori:
+La llibreria es distribueix a través de **Swift Package Manager (SPM)**. Pots integrar-la al teu projecte de dues maneres:
 
-```pod
-pod 'OSAMCommon', :git => 'https://github.com/AjuntamentdeBarcelona/modul_comu_osam.git', :tag => '3.2.0'
+#### Opció 1: Des de Xcode (Interfície gràfica)
+1. Obre el teu projecte a Xcode.
+2. Ves a **File > Add Package Dependencies...** (o a la pestanya *Package Dependencies* de la configuració del projecte).
+3. Introdueix la URL del repositori:
+   ```text
+   https://github.com/AjuntamentdeBarcelona/modul_comu_osam.git
+   ```
+4. A **Dependency Rule**, selecciona **Up to Next Major Version** o **Exact Version** amb la versió desitjada (ex. `3.2.2`).
+5. Afegeix la llibreria **OSAMCommon** al teu target d'aplicació.
+
+#### Opció 2: Mitjançant `Package.swift` (Per a paquets o projectes basats en SPM)
+Afegeix la dependència al teu manifest `Package.swift`:
+
+```swift
+dependencies: [
+    .package(url: "https://github.com/AjuntamentdeBarcelona/modul_comu_osam.git", from: "3.2.2")
+],
+targets: [
+    .target(
+        name: "ElTeuTarget",
+        dependencies: [
+            .product(name: "OSAMCommon", package: "OSAMCommon")
+        ]
+    )
+]
 ```
-
-- Actualitzar mitjançant el comandament `pod update` les dependències.
 
 ## Introducció
 
